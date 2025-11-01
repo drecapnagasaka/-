@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>呼び出し通知画面</title>
+</head>
+<body style="font-family:sans-serif; text-align:center; margin-top:50px;">
+  <h2>📣 呼び出し待機中...</h2>
+  <button onclick="enableSound()" style="padding:10px 20px;">🔊 音を有効にする</button>
+  <ul id="log" style="list-style:none; padding:0; margin-top:30px;"></ul>
+  <audio id="sound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+  <script>
+    function enableSound() {
+      const audio = document.getElementById("sound");
+      audio.play(); audio.pause();
+      alert("✅ 音が有効になりました！");
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "callSignal") {
+        const log = document.getElementById("log");
+        const li = document.createElement("li");
+        li.textContent = "📢 呼び出し：" + new Date().toLocaleTimeString();
+        log.prepend(li);
+        document.getElementById("sound").play();
+      }
+    });
+  </script>
+</body>
+</html>
